@@ -1,17 +1,16 @@
 package org.example;
 
-import javax.swing.*;
 import java.util.*;
 
 public class Game {
     private final Dictionary dictionary;
     private final Hangman hangman;
-
+    private final Set<String> usedCharacters = new HashSet<>();
 
     private char[] maskCharacters;
-    private final Set<String> usedCharacters = new HashSet<>();
     private boolean gameNotFinished = true;
     private int triesLeft = 6;
+    private int pictureNumber = 0;
     private Scanner scanner = new Scanner(System.in);
 
     public Game(Dictionary dictionary, Hangman hangman) {
@@ -21,13 +20,12 @@ public class Game {
 
     public void startGame() {
         System.out.println("""
-                    Игра началась!
-                   Вам нужно угадать загаданное слово по буквам!
-                   Количество попыток ограничено!
+                Игра началась!
+                Вам нужно угадать загаданное слово по буквам!
+                Количество попыток ограничено!
                 """);
         String word = dictionary.getRandomWord();
         maskWord(word);
-        System.out.println(word);
         System.out.println(maskCharacters);
         openCharacters(word);
     }
@@ -40,7 +38,7 @@ public class Game {
         }
     }
 
-    public void openCharacters(String word) {
+    private void openCharacters(String word) {
         char[] character = word.toCharArray();
         while (gameNotFinished) {
             String guessCharacter = scanner.next().toLowerCase();;
@@ -69,18 +67,19 @@ public class Game {
         }
     }
 
-    public void guessedWrongCharacter(String guessedCharacter) {
+    private void guessedWrongCharacter(String word, String guessedCharacter) {
         if (usedCharacters.contains(guessedCharacter)){
             System.out.println("Вы уже вводили данную букву. Попробуйте ввести другую");
         }
         else {
             triesLeft--;
-            hangman.printHangman(triesLeft);
+            hangman.print(pictureNumber++);
             System.out.println("Ошибка! Такой буквы в слове нет");
             System.out.println("Осталось количество попыток: " + triesLeft);
             usedCharacters.add(guessedCharacter);
             if (triesLeft == 0) {
                 System.out.println("Вы проиграли!");
+                System.out.println("Слово которое было загадано: " + word);
                 gameNotFinished = false;
             }
         }
@@ -106,7 +105,7 @@ public class Game {
             }
         }
         else {
-            guessedWrongCharacter(guessedCharacter);
+            guessedWrongCharacter(word ,guessedCharacter);
         }
     }
 }

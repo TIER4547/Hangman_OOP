@@ -1,12 +1,11 @@
 package org.example;
 
+import java.util.ArrayList;
+
 public class Hangman {
 
-
-    public void printHangman(int triesLeft){
-        switch (triesLeft) {
-            case 5:
-                System.out.println("""
+    private static final String[] PICTURES = {
+            """
                                     _________
                                    |        |
                                    |        |
@@ -14,10 +13,8 @@ public class Hangman {
                                    |      
                                    |       
                                    |
-                    """);
-                break;
-            case 4:
-                System.out.println("""
+                """,
+            """
                                 _________
                                |        |
                                |        |
@@ -25,10 +22,8 @@ public class Hangman {
                                |        []
                                |       
                                |
-                """);
-                break;
-            case 3:
-                System.out.println("""
+                """,
+            """
                                 _________
                                |        |
                                |        |
@@ -36,10 +31,8 @@ public class Hangman {
                                |        []\\
                                |          
                                |
-                """);
-                break;
-            case 2:
-                System.out.println("""
+                """,
+            """
                                 _________
                                |        |
                                |        |
@@ -47,10 +40,8 @@ public class Hangman {
                                |       /[]\\
                                |       
                                |
-                """);
-                break;
-            case 1:
-                System.out.println("""
+                """,
+            """
                                 _________
                                |        |
                                |        |
@@ -58,10 +49,8 @@ public class Hangman {
                                |       /[]\\
                                |          \\
                                |
-                """);
-                break;
-            case 0:
-                System.out.println("""
+                """,
+            """
                                 _________
                                |        |
                                |        |
@@ -69,14 +58,15 @@ public class Hangman {
                                |       /[]\\
                                |       /  \\
                                |
-                """);
-//                System.out.println(GAME_STATE_LOSE);
-//                tries = false;
-//                startGameRound = false;
-                break;
+                """
+    };
 
+
+    public void print(int pictureNumber){
+        if (pictureNumber < 0 || pictureNumber > PICTURES.length){
+            throw new RuntimeException("Картинки с таким номером не существует");
         }
-
+        System.out.println(PICTURES[pictureNumber]);
     }
 
 }
